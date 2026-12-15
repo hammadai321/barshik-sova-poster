@@ -344,10 +344,26 @@ $("download").addEventListener("click", async () => {
     document.body.appendChild(holder);
     const canvas = await html2canvas(clone, {scale:1, useCORS:true, backgroundColor:"#ffffff", width:1080, height:1080});
     holder.remove();
+    const url = canvas.toDataURL("image/png");
     const a = document.createElement("a");
     a.download = "69-barshik-sova.png";
-    a.href = canvas.toDataURL("image/png");
+    a.href = url;
     a.click();
+    // ফেসবুক লাইটের মতো ব্রাউজারে ডাউনলোড আটকে গেলে ছবি দেখিয়ে সেভ করার সুযোগ
+    let box = document.getElementById("resultBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "resultBox";
+      box.style.cssText = "max-width:620px;margin:16px auto;text-align:center;font-family:'Hind Siliguri',sans-serif";
+      box.innerHTML = '<p style="font-weight:600;color:#0b5a2b">পোস্টার তৈরি! ডাউনলোড না হলে নিচের ছবিতে চাপ দিয়ে ধরে ‘Save image’ করুন।</p>';
+      const img = document.createElement("img");
+      img.id = "resultImg"; img.alt = "তৈরি পোস্টার";
+      img.style.cssText = "width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18)";
+      box.appendChild(img);
+      document.querySelector(".stage").after(box);
+    }
+    document.getElementById("resultImg").src = url;
+    box.scrollIntoView({behavior:"smooth"});
   }catch(err){
     alert("ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।");
     console.error(err);
