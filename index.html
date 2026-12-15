@@ -101,11 +101,6 @@
   .bottom b .nm{display:inline;color:#fff;font-size:29px;font-weight:700;-webkit-text-stroke:.7px #fff}
 
   /* ফরমেট ২: মাঝখানে সাজানো */
-  .poster[data-design="2"] .p-hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 55%,rgba(0,0,0,.45))}
-  .poster[data-design="2"] .p-hero .txt{left:0;right:0;text-align:center}
-  .poster[data-design="2"] .bars i{margin-left:auto;margin-right:auto}
-  .poster[data-design="2"] .org{left:24px;width:560px;text-align:center}
-  .poster[data-design="2"] .p-deco,.poster[data-design="2"] .p-deco2{display:none}
   /* ফরমেট ৩: হালকা সাদা */
   .poster[data-design="3"] .p-low{background:#fff}
   .poster[data-design="3"] .org .lbl{color:var(--accent)}
@@ -150,6 +145,39 @@
   .poster[data-design="4"] .bottom b .nm{color:#ffe259;-webkit-text-stroke:0;font-size:28px}
   .poster[data-design="4"] .bottom span{color:#d9f99d;font-weight:700}
   .poster[data-design="4"] .credit{color:#0b6b34}
+
+  .alt2{display:none}
+  .poster[data-design="2"]{background:#eef3c8;background-image:radial-gradient(circle at 20% 10%,#f7fbd9,transparent 55%),repeating-linear-gradient(45deg,rgba(120,160,40,.07) 0 2px,transparent 2px 26px),repeating-linear-gradient(-45deg,rgba(120,160,40,.07) 0 2px,transparent 2px 26px)}
+  .poster[data-design="2"] .p-head,.poster[data-design="2"] .p-dash,.poster[data-design="2"] .p-hero,
+  .poster[data-design="2"] .p-ring,.poster[data-design="2"] .cols,.poster[data-design="2"] .line{display:none}
+  .poster[data-design="2"] .alt2{display:block;position:absolute;inset:0;z-index:2;text-align:center;font-family:'Kalpurush','Hind Siliguri',sans-serif}
+  .a2-top{margin-top:26px;font-size:27px;color:#14351f}
+  .a2-inst{font-size:58px;font-weight:700;color:#8b0000;line-height:1.15}
+  .a2-name{font-size:72px;font-weight:700;color:#07823a;line-height:1.15}
+  .a2-badge{position:absolute;right:96px;top:196px;width:420px;background:#065f46;color:#fff;padding:14px 0 10px;border-radius:0 0 0 90px}
+  .a2-badge small{display:block;font-size:24px}
+  .a2-badge b{display:block;font-size:74px;line-height:1}
+  .a2-badge strong{display:block;font-size:118px;line-height:1;color:#ffb020;text-shadow:3px 3px 0 #7c2d12}
+  .a2-date{position:absolute;right:120px;top:498px;width:430px;background:#e7f59b;color:#14532d;transform:rotate(-5deg);
+    padding:8px 22px;font-size:34px;line-height:1.25;font-weight:700;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:5}
+  .a2-date b{color:#b91c1c;font-size:56px}
+  .a2-date span{font-size:23px;font-weight:400}
+  .a2-date i{font-size:30px}
+  .a2-success{position:absolute;right:150px;bottom:64px;font-size:64px;font-weight:700;color:#b91c1c}
+  .poster[data-design="2"] .p-low{top:470px;height:395px;left:110px;right:90px;border-radius:44px;overflow:hidden;
+    background:linear-gradient(90deg,#b7e62e 0 42%,#07823a 42% 100%);z-index:1}
+  .poster[data-design="2"] .org{left:470px;top:248px;width:400px}
+  .poster[data-design="2"] .org .lbl{display:none}
+  .poster[data-design="2"] .org .name{font-size:36px;white-space:normal;line-height:1.25}
+  .poster[data-design="2"] .org .role{font-size:28px}
+  .poster[data-design="2"] .org .quote,.poster[data-design="2"] .org .note{display:none}
+  .poster[data-design="2"] .p-photo{left:110px;top:390px;width:380px;height:440px;border-radius:44px 44px 0 0;border:none;box-shadow:none;z-index:3;background:transparent}
+  .poster[data-design="2"] .p-photo img{filter:grayscale(1)}
+  .poster[data-design="2"] .p-foot{background:none;top:900px;height:180px}
+  .poster[data-design="2"] .bottom{background:none;top:70px}
+  .poster[data-design="2"] .bottom b{color:#14532d;-webkit-text-stroke:0;font-size:23px}
+  .poster[data-design="2"] .bottom b .nm{color:#8b0000;-webkit-text-stroke:0}
+  .poster[data-design="2"] .bottom span{color:#14532d}
   .credit{position:absolute;right:-40px;bottom:134px;font-family:'Great Vibes',cursive;font-size:17px;color:var(--accent);z-index:5;transform:rotate(-90deg);white-space:nowrap}
   .bottom span{display:block;font-size:24px;font-weight:500;color:rgba(255,255,255,.9);margin-top:-4px;line-height:1.1}
   .p-dot{position:absolute;right:-30px;top:1114px;width:92px;height:92px;border-radius:50%;background:var(--g-light);z-index:5}
@@ -243,6 +271,14 @@
             <div class="p-deco2"></div>
           </div>
 
+          <div class="alt2">
+            <div class="a2-top">খলীফায়ে মাদানী হযরত শায়খে গাজীনগরী (রাহ.) এর স্মৃতিবিজড়িত ঐতিহ্যবাহী</div>
+            <div class="a2-inst">জামেয়া ইসলামিয়া আরাবিয়া হুসাইনিয়া</div>
+            <div class="a2-name">দারুল উলুম দরগাহপুর</div>
+            <div class="a2-badge"><small>এর ৬৯তম</small><b>বার্ষিক</b><strong>সভা</strong><small>২০২৬</small></div>
+            <div class="a2-date"><b>১৭</b> ডিসেম্বর, ২০২৬<br><span>বৃহস্পতিবার, সকাল ১০টা থেকে রাত ১০টা</span><br><i>জামেয়া ময়দান</i></div>
+            <div class="a2-success">সফল হউক</div>
+          </div>
           <div class="p-low">
             <div class="org">
               <div class="lbl" id="outType">আয়োজক</div>
