@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>৬৯তম বার্ষিক সভা – পোস্টার তৈরি করুন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --g-dark:#0b5a2b;
+    --g-deep:#0d4a25;
+    --g-light:#7ac943;
+    --ink:#173a25;
+    --paper:#f3f6f1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+
+  /* ---------- পেজ লেআউট ---------- */
+  .app{max-width:1100px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:24px;grid-template-columns:1fr}
+  @media(min-width:900px){.app{grid-template-columns:340px 1fr;align-items:start}}
+  .panel{background:#fff;border:2px solid var(--g-dark);border-radius:14px;padding:20px}
+  .panel h1{font-size:22px;font-weight:700;color:var(--g-dark);margin-bottom:4px}
+  .panel p.sub{font-size:14px;color:#4b6b57;margin-bottom:18px}
+  label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:11px 12px;font:inherit;font-size:16px;border:2px solid #b9cfc0;border-radius:8px;background:#fff}
+  input[type=text]:focus,input[type=file]:focus,button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--g-light);outline-offset:2px}
+  input[type=file]{width:100%;font:inherit;font-size:14px;padding:10px;border:2px dashed #8fb59b;border-radius:8px;background:#f7fbf8}
+  input[type=range]{width:100%;accent-color:var(--g-dark)}
+  .crop{display:none}
+  .crop.on{display:block}
+  .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  button{font:inherit;font-weight:600;font-size:16px;padding:12px 18px;border-radius:8px;border:2px solid var(--g-dark);cursor:pointer}
+  .btn-main{background:var(--g-dark);color:#fff;flex:1}
+  .btn-main:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--g-dark)}
+
+  .stage{width:100%;max-width:620px;margin:0 auto;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .stage-inner{transform-origin:top left;width:1080px;height:1440px}
+
+  /* ---------- পোস্টার (১০৮০ × ১৪৪০) ---------- */
+  .poster{position:relative;width:1080px;height:1440px;background:#fff;overflow:hidden;font-family:'Hind Siliguri',sans-serif;color:#fff}
+
+  .p-head{position:absolute;inset:0 0 auto 0;height:140px;background:var(--g-dark);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px}
+  .p-head h2{font-size:42px;font-weight:700;line-height:1.35}
+  .p-dash{position:absolute;left:0;right:0;top:148px;height:0;border-top:4px dashed #fff;opacity:.95;z-index:3}
+
+  .p-hero{position:absolute;left:0;right:0;top:172px;height:600px;background:linear-gradient(135deg,#3f8a4a,#1c5f32 55%,#8fb86a);overflow:hidden}
+  .p-hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,50,24,.82) 0%,rgba(6,50,24,.45) 45%,rgba(6,50,24,0) 80%)}
+  .p-hero .txt{position:absolute;left:58px;top:36px;z-index:2}
+  .p-num{font-size:104px;font-weight:700;line-height:1.05}
+  .p-title{font-size:112px;font-weight:700;line-height:1.1;margin-top:-6px}
+  .bars{margin-top:14px}
+  .bars i{display:block;height:7px}
+  .bars i:first-child{width:320px;background:var(--g-light)}
+  .bars i:last-child{width:210px;background:#fff;margin-top:7px}
+  .inst-1{font-size:33px;font-weight:600;margin-top:34px}
+  .inst-2{font-size:54px;font-weight:700;line-height:1.15}
+  .inst-3{font-size:30px;font-weight:500;margin-top:2px}
+  .p-deco{position:absolute;left:0;top:528px;width:200px;height:28px;background:var(--g-dark);z-index:2}
+  .p-deco2{position:absolute;left:0;top:570px;width:140px;border-top:4px dashed #fff;z-index:2}
+
+  .p-low{position:absolute;left:0;right:0;top:772px;height:368px;background:linear-gradient(180deg,#0f5a2d,#0b3f21)}
+  .org{position:absolute;left:54px;top:36px;width:480px}
+  .org .lbl{font-size:36px;font-weight:700;color:var(--g-light)}
+  .org .name{font-size:46px;font-weight:700;line-height:1.25;min-height:58px}
+  .org .role{font-size:30px;font-weight:500;min-height:42px}
+  .org .quote{font-size:33px;font-weight:600;line-height:1.35;margin-top:24px}
+  .org .note{font-size:25px;font-weight:400;line-height:1.5;margin-top:22px;opacity:.95}
+  .ph{opacity:.38;font-weight:400;border-bottom:3px dashed rgba(255,255,255,.6);display:inline-block;min-width:260px}
+
+  .p-photo{position:absolute;left:578px;top:652px;width:400px;height:400px;border-radius:50%;background:#e6efe8;border:10px solid #fff;overflow:hidden;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+  .p-photo img{width:100%;height:100%;display:block;object-fit:cover}
+  .p-photo .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7f9c88;font-size:34px;font-weight:600;text-align:center;line-height:1.3}
+  .p-ring{position:absolute;left:540px;top:614px;width:476px;height:476px;border-radius:50%;border:4px dashed #fff;z-index:3}
+
+  .p-foot{position:absolute;left:0;right:0;top:1140px;height:300px;background:#fff;color:var(--ink)}
+  .cols{position:absolute;left:54px;right:54px;top:30px;display:grid;grid-template-columns:318px 330px 1fr;gap:0}
+  .col{padding:0 18px 0 0;border-right:2px solid #dfe7e1;margin-right:18px}
+  .col:last-child{border-right:0}
+  .col h3{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:700;color:var(--g-dark);line-height:1.1}
+  .col h3 svg{flex:none}
+  .col p{font-size:27px;font-weight:500;line-height:1.45;margin-top:8px;color:#2c3e33}
+  .line{position:absolute;left:54px;right:54px;top:200px;border-top:2px solid #dfe7e1}
+  .bottom{position:absolute;left:0;right:0;top:212px;text-align:center}
+  .bottom b{display:block;font-size:30px;font-weight:700;color:var(--g-dark)}
+  .bottom span{display:block;font-size:27px;font-weight:500;color:#2c3e33;margin-top:2px}
+  .p-dot{position:absolute;right:-30px;top:1114px;width:92px;height:92px;border-radius:50%;background:var(--g-light);z-index:5}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== ফর্ম ===== -->
+  <section class="panel" aria-label="তথ্য দিন">
+    <h1>আয়োজকের তথ্য দিন</h1>
+    <p class="sub">ছবি, নাম ও পদবী দিলে পোস্টারে সাথে সাথে দেখা যাবে।</p>
+
+    <label for="photo">ছবি</label>
+    <input type="file" id="photo" accept="image/*">
+
+    <div class="crop" id="crop">
+      <label for="zoom">ছবি বড়/ছোট করুন</label>
+      <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+      <label for="posx">ডানে/বামে সরান</label>
+      <input type="range" id="posx" min="-1" max="1" step="0.01" value="0">
+      <label for="posy">উপরে/নিচে সরান</label>
+      <input type="range" id="posy" min="-1" max="1" step="0.01" value="0">
+    </div>
+
+    <label for="name">নাম</label>
+    <input type="text" id="name" placeholder="যেমন: হাম্মাদ বিন আব্দুল আউয়াল" autocomplete="name">
+
+    <label for="role">পদবী</label>
+    <input type="text" id="role" placeholder="যেমন: শিক্ষক" autocomplete="organization-title">
+
+    <div class="row">
+      <button class="btn-main" id="download">পোস্টার ডাউনলোড করুন</button>
+      <button class="btn-ghost" id="reset" type="button">মুছে ফেলুন</button>
+    </div>
+  </section>
+
+  <!-- ===== প্রিভিউ ===== -->
+  <section aria-label="পোস্টার প্রিভিউ">
+    <div class="stage" id="stage">
+      <div class="stage-inner" id="stageInner">
+
+        <div class="poster" id="poster">
+          <div class="p-head"><h2>খলীফায়ে মাদানী হযরত শায়খে গাজীনগরী রাহ.-এর<br>স্মৃতি বিজড়িত ঐতিহ্যবাহী</h2></div>
+          <div class="p-dash"></div>
+
+          <div class="p-hero">
+            <div class="bg" id="heroBg"></div>
+            <div class="txt">
+              <div class="p-num">৬৯তম</div>
+              <div class="p-title">বার্ষিক সভা</div>
+              <div class="bars"><i></i><i></i></div>
+              <div class="inst-1">জামেয়া ইসলামিয়া আরাবিয়া হুসাইনিয়া</div>
+              <div class="inst-2">দারুল উলুম দরগাহপুর</div>
+              <div class="inst-3">পাথারিয়া বাজার, শান্তিগঞ্জ, সুনামগঞ্জ</div>
+            </div>
+            <div class="p-deco"></div>
+            <div class="p-deco2"></div>
+          </div>
+
+          <div class="p-low">
+            <div class="org">
+              <div class="lbl">আয়োজক</div>
+              <div class="name" id="outName"></div>
+              <div class="role" id="outRole"></div>
+              <div class="quote">“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”</div>
+              <div class="note">উক্ত মহতি সভায় বরেণ্য উলামা মাশায়েখগণ নসিহত পেশ করবেন।</div>
+            </div>
+          </div>
+
+          <div class="p-ring"></div>
+          <div class="p-photo">
+            <img id="outPhoto" alt="" style="display:none">
+            <div class="empty" id="photoEmpty" data-noexport>ছবি<br>এখানে হবে</div>
+          </div>
+
+          <div class="p-foot">
+            <div class="cols">
+              <div class="col">
+                <h3>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  তারিখ
+                </h3>
+                <p>১৭ ডিসেম্বর ২০২৬,<br>বৃহস্পতিবার (২রা পৌষ ১৪৩৩ বাংলা)</p>
+              </div>
+              <div class="col">
+                <h3>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  সময়
+                </h3>
+                <p>সকাল ১০টা হতে রাত ১০টা পর্যন্ত</p>
+              </div>
+              <div class="col">
+                <h3>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  স্থান
+                </h3>
+                <p>জামেয়া ময়দান, দরগাহপুর</p>
+              </div>
+            </div>
+            <div class="line"></div>
+            <div class="bottom">
+              <b>আরজগোজার: মুহাম্মদ নূরুল ইসলাম খান, মুহতামিম</b>
+              <span>সার্বিক যোগাযোগ: ০১৭১৫-৫২৫১১৬, ০১৭৪৪-২৬৮৯৪৬</span>
+            </div>
+          </div>
+          <div class="p-dot"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================= সেটিংস ================= */
+// ব্যাকগ্রাউন্ডে মাদ্রাসার ছবি দিতে চাইলে ছবির ফাইলটি এই ফোল্ডারে bg.jpg নামে রাখুন।
+const BACKGROUND_IMAGE = "bg.jpg";
+
+/* ================= এলিমেন্ট ================= */
+const $ = id => document.getElementById(id);
+const poster = $("poster"), stage = $("stage"), stageInner = $("stageInner");
+const nameIn = $("name"), roleIn = $("role"), photoIn = $("photo");
+const outName = $("outName"), outRole = $("outRole"), outPhoto = $("outPhoto"), photoEmpty = $("photoEmpty");
+const zoom = $("zoom"), posx = $("posx"), posy = $("posy"), crop = $("crop");
+
+/* ================= প্রিভিউ স্কেল ================= */
+function fit(){
+  const s = stage.clientWidth / 1080;
+  stageInner.style.transform = `scale(${s})`;
+  stage.style.height = (1440 * s) + "px";
+}
+new ResizeObserver(fit).observe(stage);
+window.addEventListener("resize", fit);
+fit();
+
+/* ================= ব্যাকগ্রাউন্ড ছবি (থাকলে) ================= */
+const probe = new Image();
+probe.onload = () => { $("heroBg").style.backgroundImage = `url("${BACKGROUND_IMAGE}")`; };
+probe.src = BACKGROUND_IMAGE;
+
+/* ================= নাম ও পদবী ================= */
+function setText(el, value, placeholder){
+  el.textContent = "";
+  if (value.trim()){ el.textContent = value.trim(); }
+  else {
+    const s = document.createElement("span");
+    s.className = "ph"; s.dataset.noexport = ""; s.textContent = placeholder;
+    el.appendChild(s);
+  }
+}
+function renderText(){
+  setText(outName, nameIn.value, "নাম");
+  setText(outRole, roleIn.value, "পদবী");
+}
+nameIn.addEventListener("input", renderText);
+roleIn.addEventListener("input", renderText);
+
+/* ================= ছবি (ক্রপসহ) ================= */
+let srcImg = null;
+function renderPhoto(){
+  if (!srcImg){ outPhoto.style.display = "none"; photoEmpty.style.display = "flex"; return; }
+  const SIZE = 800, c = document.createElement("canvas");
+  c.width = c.height = SIZE;
+  const ctx = c.getContext("2d");
+  const z = parseFloat(zoom.value);
+  const base = Math.min(srcImg.width, srcImg.height);
+  const view = base / z;
+  const maxX = (srcImg.width - view) / 2, maxY = (srcImg.height - view) / 2;
+  const sx = (srcImg.width - view) / 2 + parseFloat(posx.value) * maxX;
+  const sy = (srcImg.height - view) / 2 + parseFloat(posy.value) * maxY;
+  ctx.drawImage(srcImg, sx, sy, view, view, 0, 0, SIZE, SIZE);
+  outPhoto.src = c.toDataURL("image/jpeg", .92);
+  outPhoto.style.display = "block";
+  photoEmpty.style.display = "none";
+}
+photoIn.addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    srcImg = img;
+    zoom.value = 1; posx.value = 0; posy.value = 0;
+    crop.classList.add("on");
+    renderPhoto();
+  };
+  img.src = url;
+});
+[zoom, posx, posy].forEach(el => el.addEventListener("input", renderPhoto));
+
+/* ================= ডাউনলোড ================= */
+$("download").addEventListener("click", async () => {
+  const btn = $("download");
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "তৈরি হচ্ছে…";
+  try{
+    await document.fonts.ready;
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:fixed;left:-99999px;top:0;width:1080px;height:1440px";
+    const clone = poster.cloneNode(true);
+    clone.querySelectorAll("[data-noexport]").forEach(n => n.remove());
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+    const canvas = await html2canvas(clone, {scale:1, useCORS:true, backgroundColor:"#ffffff", width:1080, height:1440});
+    holder.remove();
+    const a = document.createElement("a");
+    a.download = "69-barshik-sova.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  }catch(err){
+    alert("ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।");
+    console.error(err);
+  }finally{
+    btn.disabled = false; btn.textContent = old;
+  }
+});
+
+/* ================= রিসেট ================= */
+$("reset").addEventListener("click", () => {
+  nameIn.value = ""; roleIn.value = ""; photoIn.value = "";
+  srcImg = null; crop.classList.remove("on");
+  renderText(); renderPhoto();
+});
+
+/* ================= লিংক থেকে আগেই নাম/পদবী ভরা (ঐচ্ছিক) =================
+   উদাহরণ: https://your-site.com/?name=হাম্মাদ বিন আব্দুল আউয়াল&role=শিক্ষক */
+const q = new URLSearchParams(location.search);
+if (q.get("name")) nameIn.value = q.get("name");
+if (q.get("role")) roleIn.value = q.get("role");
+
+renderText();
+renderPhoto();
+</script>
+</body>
+</html>
