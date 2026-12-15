@@ -48,11 +48,11 @@
   .stage-inner{transform-origin:top left;width:1080px;height:1080px}
 
   /* ---------- পোস্টার (১০৮০ × ১০৮০ স্কয়ার) ---------- */
-  .poster{position:relative;width:1080px;height:1080px;background:#fff;overflow:hidden;font-family:'Kalpurush','Hind Siliguri',sans-serif;color:#fff;--g-dark:#0b5a2b;--g-deep:#0d4a25;--g-light:#7ac943;--ink:#173a25}
-  .poster[data-theme="blue"]{--g-dark:#0b3a6b;--g-deep:#082c52;--g-light:#4da3ff;--ink:#16324f}
-  .poster[data-theme="maroon"]{--g-dark:#6b1220;--g-deep:#4f0d18;--g-light:#e0a458;--ink:#3f1a20}
-  .poster[data-theme="teal"]{--g-dark:#065a5a;--g-deep:#044242;--g-light:#3ec6b8;--ink:#143c3c}
-  .poster[data-theme="purple"]{--g-dark:#3d1a6b;--g-deep:#2c1250;--g-light:#b388ff;--ink:#2a1c44}
+  .poster{position:relative;width:1080px;height:1080px;background:#fff;overflow:hidden;font-family:'Kalpurush','Hind Siliguri',sans-serif;color:#fff;--g-dark:#0b5a2b;--g-deep:#0d4a25;--g-light:#7ac943;--ink:#173a25;--accent:#1a8a3c}
+  .poster[data-theme="blue"]{--g-dark:#0b3a6b;--g-deep:#082c52;--g-light:#4da3ff;--ink:#16324f;--accent:#1565c0}
+  .poster[data-theme="maroon"]{--g-dark:#6b1220;--g-deep:#4f0d18;--g-light:#e0a458;--ink:#3f1a20;--accent:#a31621}
+  .poster[data-theme="teal"]{--g-dark:#065a5a;--g-deep:#044242;--g-light:#3ec6b8;--ink:#143c3c;--accent:#00838f}
+  .poster[data-theme="purple"]{--g-dark:#3d1a6b;--g-deep:#2c1250;--g-light:#b388ff;--ink:#2a1c44;--accent:#6a1b9a}
 
   .p-head{position:absolute;inset:0 0 auto 0;height:78px;background:var(--g-dark);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px}
   .p-head h2{font-size:33px;font-weight:700;line-height:1.1;white-space:nowrap}
@@ -97,7 +97,8 @@
   .col p{font-size:27px;font-weight:500;line-height:1.25;margin-top:6px;color:#2c3e33}
   .line{position:absolute;left:54px;right:54px;top:126px;border-top:2px solid #dfe7e1}
   .bottom{position:absolute;left:0;right:0;top:134px;text-align:center}
-  .bottom b{display:block;font-size:27px;font-weight:700;color:var(--g-dark)}
+  .bottom b{display:block;font-size:27px;font-weight:700;color:#2c3e33}
+  .bottom b .nm{color:var(--accent);font-size:32px;font-weight:700;-webkit-text-stroke:.7px var(--accent)}
   .bottom span{display:block;font-size:24px;font-weight:500;color:#2c3e33;margin-top:2px}
   .p-dot{position:absolute;right:-30px;top:1114px;width:92px;height:92px;border-radius:50%;background:var(--g-light);z-index:5}
 </style>
@@ -214,7 +215,7 @@
             </div>
             <div class="line"></div>
             <div class="bottom">
-              <b>আরজগোজার: মুহাম্মদ নূরুল ইসলাম খান, মুহতামিম</b>
+              <b>আরজগোজার: <span class="nm">মুহাম্মদ নূরুল ইসলাম খান</span>, মুহতামিম</b>
               <span>সার্বিক যোগাযোগ: ০১৭১৫-৫২৫১১৬, ০১৭৪৪-২৬৮৯৪৬</span>
             </div>
           </div>
