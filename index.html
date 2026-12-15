@@ -99,6 +99,23 @@
   .bottom{position:absolute;left:0;right:0;top:130px;height:84px;background:linear-gradient(180deg,var(--g-dark),var(--g-deep));text-align:center;padding-top:10px}
   .bottom b{display:block;font-size:26px;white-space:nowrap;font-weight:700;color:#fff;-webkit-text-stroke:.5px #fff}
   .bottom b .nm{display:inline;color:#fff;font-size:29px;font-weight:700;-webkit-text-stroke:.7px #fff}
+
+  /* ফরমেট ২: মাঝখানে সাজানো */
+  .poster[data-design="2"] .p-hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 55%,rgba(0,0,0,.45))}
+  .poster[data-design="2"] .p-hero .txt{left:0;right:0;text-align:center}
+  .poster[data-design="2"] .bars i{margin-left:auto;margin-right:auto}
+  .poster[data-design="2"] .org{left:24px;width:560px;text-align:center}
+  .poster[data-design="2"] .p-deco,.poster[data-design="2"] .p-deco2{display:none}
+  /* ফরমেট ৩: হালকা সাদা */
+  .poster[data-design="3"] .p-low{background:#fff}
+  .poster[data-design="3"] .org .lbl{color:var(--accent)}
+  .poster[data-design="3"] .org .name{color:var(--g-dark);-webkit-text-stroke:.6px var(--g-dark)}
+  .poster[data-design="3"] .org .role{color:rgba(0,0,0,.55)}
+  .poster[data-design="3"] .org .quote{color:#222}
+  .poster[data-design="3"] .org .note{color:#555}
+  .poster[data-design="3"] .p-photo{border-radius:40px;border-color:var(--g-dark)}
+  .poster[data-design="3"] .p-ring{display:none}
+  .poster[data-design="3"] .ph{border-bottom-color:rgba(0,0,0,.35)}
   .credit{position:absolute;right:8px;bottom:4px;font-family:'Great Vibes',cursive;font-size:18px;color:var(--g-light);text-shadow:0 1px 3px rgba(0,0,0,.45);z-index:5;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
   .bottom span{display:block;font-size:24px;font-weight:500;color:rgba(255,255,255,.9);margin-top:-4px;line-height:1.1}
   .p-dot{position:absolute;right:-30px;top:1114px;width:92px;height:92px;border-radius:50%;background:var(--g-light);z-index:5}
@@ -139,6 +156,13 @@
       <button type="button" class="sw" data-theme="purple" style="background:#3d1a6b" aria-label="বেগুনি"></button>
     </div>
 
+    <label>ডিজাইন ফরমেট</label>
+    <div class="seg" role="radiogroup" aria-label="ডিজাইন ফরমেট বেছে নিন">
+      <button type="button" class="seg-btn on" data-design="1">ফরমেট ১</button>
+      <button type="button" class="seg-btn" data-design="2">ফরমেট ২</button>
+      <button type="button" class="seg-btn" data-design="3">ফরমেট ৩</button>
+    </div>
+
     <label for="name">নাম</label>
     <input type="text" id="name" placeholder="যেমন: হাম্মাদ বিন আব্দুল আউয়াল" autocomplete="name">
 
@@ -156,7 +180,7 @@
     <div class="stage" id="stage">
       <div class="stage-inner" id="stageInner">
 
-        <div class="poster" id="poster" data-theme="green">
+        <div class="poster" id="poster" data-theme="green" data-design="1">
           <div class="p-head"><h2>খলীফায়ে মাদানী হযরত শায়খে গাজীনগরী রাহ.-এর স্মৃতি বিজড়িত ঐতিহ্যবাহী</h2></div>
           <div class="p-dash"></div>
 
@@ -359,6 +383,13 @@ document.querySelectorAll("[data-theme]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("button[data-theme]").forEach(b => b.classList.toggle("on", b === btn));
     poster.dataset.theme = btn.dataset.theme;
+  });
+});
+
+document.querySelectorAll("button[data-design]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("button[data-design]").forEach(b => b.classList.toggle("on", b === btn));
+    poster.dataset.design = btn.dataset.design;
   });
 });
 
