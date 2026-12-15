@@ -177,7 +177,7 @@
               <div class="lbl" id="outType">আয়োজক</div>
               <div class="name" id="outName"></div>
               <div class="role" id="outRole"></div>
-              <div class="quote">“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”</div>
+              <div class="quote" id="outQuote">“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”</div>
               <div class="note">উক্ত মহতি সভায় বরেণ্য উলামা মাশায়েখগণ নসিহত পেশ করবেন।</div>
             </div>
           </div>
@@ -346,6 +346,9 @@ document.querySelectorAll("[data-type]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b === btn));
     $("outType").textContent = btn.dataset.type;
+    $("outQuote").textContent = btn.dataset.type === "শুভাকাঙ্ক্ষী"
+      ? "“আমি আসছি, আপনিও আসুন”"
+      : "“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”";
   });
 });
 document.querySelectorAll("[data-theme]").forEach(btn => {
