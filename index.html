@@ -34,6 +34,11 @@
   .crop{display:none}
   .crop.on{display:block}
   .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .seg{display:flex;gap:10px;flex-wrap:wrap}
+  .seg-btn{flex:1;background:#fff;color:var(--g-dark)}
+  .seg-btn.on{background:var(--g-dark);color:#fff}
+  .sw{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid #cfdccf}
+  .sw.on{border-color:#173a25;box-shadow:0 0 0 3px #fff,0 0 0 6px #173a25}
   button{font:inherit;font-weight:600;font-size:16px;padding:12px 18px;border-radius:8px;border:2px solid var(--g-dark);cursor:pointer}
   .btn-main{background:var(--g-dark);color:#fff;flex:1}
   .btn-main:disabled{opacity:.6;cursor:wait}
@@ -43,35 +48,39 @@
   .stage-inner{transform-origin:top left;width:1080px;height:1440px}
 
   /* ---------- পোস্টার (১০৮০ × ১৪৪০) ---------- */
-  .poster{position:relative;width:1080px;height:1440px;background:#fff;overflow:hidden;font-family:'Kalpurush','Hind Siliguri',sans-serif;color:#fff}
+  .poster{position:relative;width:1080px;height:1440px;background:#fff;overflow:hidden;font-family:'Kalpurush','Hind Siliguri',sans-serif;color:#fff;--g-dark:#0b5a2b;--g-deep:#0d4a25;--g-light:#7ac943;--ink:#173a25}
+  .poster[data-theme="blue"]{--g-dark:#0b3a6b;--g-deep:#082c52;--g-light:#4da3ff;--ink:#16324f}
+  .poster[data-theme="maroon"]{--g-dark:#6b1220;--g-deep:#4f0d18;--g-light:#e0a458;--ink:#3f1a20}
+  .poster[data-theme="teal"]{--g-dark:#065a5a;--g-deep:#044242;--g-light:#3ec6b8;--ink:#143c3c}
+  .poster[data-theme="purple"]{--g-dark:#3d1a6b;--g-deep:#2c1250;--g-light:#b388ff;--ink:#2a1c44}
 
   .p-head{position:absolute;inset:0 0 auto 0;height:140px;background:var(--g-dark);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px}
-  .p-head h2{font-size:42px;font-weight:700;line-height:1.35}
+  .p-head h2{font-size:42px;font-weight:700;line-height:1.18}
   .p-dash{position:absolute;left:0;right:0;top:148px;height:0;border-top:4px dashed #fff;opacity:.95;z-index:3}
 
   .p-hero{position:absolute;left:0;right:0;top:172px;height:600px;background:linear-gradient(135deg,#3f8a4a,#1c5f32 55%,#8fb86a);overflow:hidden}
   .p-hero .bg{position:absolute;inset:0;background-size:cover;background-position:72% center}
-  .p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,50,24,.82) 0%,rgba(6,50,24,.45) 45%,rgba(6,50,24,0) 80%)}
+  .p-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 45%,rgba(0,0,0,0) 80%)}
   .p-hero .txt{position:absolute;left:58px;top:36px;z-index:2}
-  .p-num{font-size:118px;font-weight:700;line-height:1.05}
-  .p-title{font-size:126px;font-weight:700;line-height:1.1;margin-top:-6px}
+  .p-num{font-size:118px;font-weight:700;line-height:.98}
+  .p-title{font-size:126px;font-weight:700;line-height:1.0;margin-top:-10px}
   .bars{margin-top:14px}
   .bars i{display:block;height:7px}
   .bars i:first-child{width:320px;background:var(--g-light)}
   .bars i:last-child{width:210px;background:#fff;margin-top:7px}
   .inst-1{font-size:33px;font-weight:600;margin-top:34px}
-  .inst-2{font-size:54px;font-weight:700;line-height:1.15}
+  .inst-2{font-size:54px;font-weight:700;line-height:1.05}
   .inst-3{font-size:30px;font-weight:500;margin-top:2px}
   .p-deco{position:absolute;left:0;top:528px;width:200px;height:28px;background:var(--g-dark);z-index:2}
   .p-deco2{position:absolute;left:0;top:570px;width:140px;border-top:4px dashed #fff;z-index:2}
 
-  .p-low{position:absolute;left:0;right:0;top:772px;height:368px;background:linear-gradient(180deg,#0f5a2d,#0b3f21)}
-  .org{position:absolute;left:54px;top:30px;width:500px}
+  .p-low{position:absolute;left:0;right:0;top:772px;height:368px;background:linear-gradient(180deg,var(--g-dark),var(--g-deep))}
+  .org{position:absolute;left:54px;top:24px;width:500px}
   .org .lbl{font-size:36px;font-weight:700;color:var(--g-light)}
-  .org .name{font-size:41px;white-space:nowrap;font-weight:700;line-height:1.25;min-height:58px}
+  .org .name{font-size:41px;white-space:nowrap;font-weight:700;line-height:1.12;min-height:48px}
   .org .role{font-size:30px;font-weight:500;min-height:42px}
-  .org .quote{font-size:33px;font-weight:600;line-height:1.35;margin-top:16px}
-  .org .note{font-size:24px;font-weight:400;line-height:1.45;margin-top:14px;opacity:.95}
+  .org .quote{font-size:33px;font-weight:600;line-height:1.2;margin-top:12px}
+  .org .note{font-size:25px;font-weight:400;line-height:1.25;margin-top:10px;opacity:.95}
   .ph{opacity:.38;font-weight:400;border-bottom:3px dashed rgba(255,255,255,.6);display:inline-block;min-width:260px}
 
   .p-photo{position:absolute;left:578px;top:652px;width:400px;height:400px;border-radius:50%;background:#e6efe8;border:10px solid #fff;overflow:hidden;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
@@ -85,7 +94,7 @@
   .col:last-child{border-right:0}
   .col h3{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:700;color:var(--g-dark);line-height:1.1}
   .col h3 svg{flex:none}
-  .col p{font-size:27px;font-weight:500;line-height:1.45;margin-top:8px;color:#2c3e33}
+  .col p{font-size:27px;font-weight:500;line-height:1.25;margin-top:6px;color:#2c3e33}
   .line{position:absolute;left:54px;right:54px;top:200px;border-top:2px solid #dfe7e1}
   .bottom{position:absolute;left:0;right:0;top:212px;text-align:center}
   .bottom b{display:block;font-size:30px;font-weight:700;color:var(--g-dark)}
@@ -113,6 +122,21 @@
       <input type="range" id="posy" min="-1" max="1" step="0.01" value="0">
     </div>
 
+    <label>পরিচয়</label>
+    <div class="seg" role="radiogroup" aria-label="পরিচয় বেছে নিন">
+      <button type="button" class="seg-btn on" data-type="আয়োজক">আয়োজক</button>
+      <button type="button" class="seg-btn" data-type="শুভাকাঙ্ক্ষী">শুভাকাঙ্ক্ষী</button>
+    </div>
+
+    <label>থিমের রঙ</label>
+    <div class="seg" role="radiogroup" aria-label="থিমের রঙ বেছে নিন">
+      <button type="button" class="sw on" data-theme="green" style="background:#0b5a2b" aria-label="সবুজ"></button>
+      <button type="button" class="sw" data-theme="blue" style="background:#0b3a6b" aria-label="নীল"></button>
+      <button type="button" class="sw" data-theme="maroon" style="background:#6b1220" aria-label="মেরুন"></button>
+      <button type="button" class="sw" data-theme="teal" style="background:#065a5a" aria-label="টিল"></button>
+      <button type="button" class="sw" data-theme="purple" style="background:#3d1a6b" aria-label="বেগুনি"></button>
+    </div>
+
     <label for="name">নাম</label>
     <input type="text" id="name" placeholder="যেমন: হাম্মাদ বিন আব্দুল আউয়াল" autocomplete="name">
 
@@ -130,7 +154,7 @@
     <div class="stage" id="stage">
       <div class="stage-inner" id="stageInner">
 
-        <div class="poster" id="poster">
+        <div class="poster" id="poster" data-theme="green">
           <div class="p-head"><h2>খলীফায়ে মাদানী হযরত শায়খে গাজীনগরী রাহ.-এর<br>স্মৃতি বিজড়িত ঐতিহ্যবাহী</h2></div>
           <div class="p-dash"></div>
 
@@ -150,7 +174,7 @@
 
           <div class="p-low">
             <div class="org">
-              <div class="lbl">আয়োজক</div>
+              <div class="lbl" id="outType">আয়োজক</div>
               <div class="name" id="outName"></div>
               <div class="role" id="outRole"></div>
               <div class="quote">“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”</div>
@@ -168,21 +192,21 @@
             <div class="cols">
               <div class="col">
                 <h3>
-                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" style="fill:var(--g-dark)"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   তারিখ
                 </h3>
                 <p>১৭ ডিসেম্বর ২০২৬,<br>বৃহস্পতিবার (২রা পৌষ ১৪৩৩ বাংলা)</p>
               </div>
               <div class="col">
                 <h3>
-                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" style="fill:var(--g-dark)"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   সময়
                 </h3>
                 <p>সকাল ১০টা হতে রাত ১০টা পর্যন্ত</p>
               </div>
               <div class="col">
                 <h3>
-                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0b5a2b"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" style="fill:var(--g-dark)"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   স্থান
                 </h3>
                 <p>জামেয়া ময়দান, দরগাহপুর</p>
@@ -317,6 +341,20 @@ $("reset").addEventListener("click", () => {
 const q = new URLSearchParams(location.search);
 if (q.get("name")) nameIn.value = q.get("name");
 if (q.get("role")) roleIn.value = q.get("role");
+
+document.querySelectorAll("[data-type]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b === btn));
+    $("outType").textContent = btn.dataset.type;
+  });
+});
+document.querySelectorAll("[data-theme]").forEach(btn => {
+  if (btn.tagName !== "BUTTON") return;
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("button[data-theme]").forEach(b => b.classList.toggle("on", b === btn));
+    poster.dataset.theme = btn.dataset.theme;
+  });
+});
 
 renderText();
 renderPhoto();
