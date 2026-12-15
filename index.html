@@ -116,6 +116,41 @@
   .poster[data-design="3"] .p-photo{border-radius:40px;border-color:var(--g-dark)}
   .poster[data-design="3"] .p-ring{display:none}
   .poster[data-design="3"] .ph{border-bottom-color:rgba(0,0,0,.35)}
+
+  .alt{display:none}
+  /* ফরমেট ৪: English, Freshers Reception style */
+  .poster[data-design="4"]{background:linear-gradient(160deg,#8ee63a 0%,#1d9e4b 34%,#063d2a 68%,#eef7ee 100%);font-family:'Hind Siliguri',sans-serif}
+  .poster[data-design="4"] .p-head,.poster[data-design="4"] .p-dash,.poster[data-design="4"] .p-hero .txt,
+  .poster[data-design="4"] .p-deco,.poster[data-design="4"] .p-deco2,.poster[data-design="4"] .p-ring,
+  .poster[data-design="4"] .cols,.poster[data-design="4"] .line{display:none}
+  .poster[data-design="4"] .p-hero{top:0;height:1080px;background:none}
+  .poster[data-design="4"] .p-hero .bg{opacity:.28}
+  .poster[data-design="4"] .p-hero::after{background:linear-gradient(180deg,rgba(0,60,30,.25),rgba(255,255,255,.55) 78%,#fff)}
+  .poster[data-design="4"] .alt{display:block;position:absolute;left:0;right:0;top:44px;z-index:3;text-align:center;color:#fff}
+  .alt-small{font-family:'Great Vibes',cursive;font-size:52px;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .alt-title{font-size:104px;font-weight:700;line-height:1.02;letter-spacing:1px;text-transform:uppercase;
+    background:linear-gradient(180deg,#ffe259,#ff7518);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(3px 4px 0 rgba(120,20,0,.85))}
+  .alt-title span{font-size:118px}
+  .alt-sub{margin-top:10px;font-size:30px;font-weight:700;letter-spacing:4px}
+  .alt-meta{margin-top:26px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:25px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .alt-meta>div:first-child{text-align:right}.alt-meta>div:last-child{text-align:left}
+  .alt-ic{width:58px;height:58px;border-radius:12px;background:#0b6b34;display:flex;align-items:center;justify-content:center;font-size:30px}
+  .poster[data-design="4"] .p-photo{left:70px;top:560px;width:360px;height:360px;border-radius:28px;border:6px solid #b6f09c}
+  .poster[data-design="4"] .p-low{top:560px;height:360px;background:none;z-index:3}
+  .poster[data-design="4"] .org{left:480px;top:26px;width:540px;color:#123}
+  .poster[data-design="4"] .org .lbl{display:inline-block;background:linear-gradient(90deg,#d90429,#ff5400);color:#ffe259;
+    font-size:34px;padding:6px 34px;transform:skewX(-8deg)}
+  .poster[data-design="4"] .org .name{color:#0b3d24;-webkit-text-stroke:.5px #0b3d24;margin-top:18px;font-size:40px}
+  .poster[data-design="4"] .org .role{color:#334155}
+  .poster[data-design="4"] .org .quote{color:#0b6b34;font-size:27px;white-space:normal}
+  .poster[data-design="4"] .org .note{color:#475569}
+  .poster[data-design="4"] .p-foot{background:none;top:930px;height:150px}
+  .poster[data-design="4"] .bottom{background:none;top:6px;height:auto;padding-top:0}
+  .poster[data-design="4"] .bottom b{color:#123a8f;-webkit-text-stroke:0;font-size:25px}
+  .poster[data-design="4"] .bottom b .nm{color:#123a8f;-webkit-text-stroke:0;font-size:27px}
+  .poster[data-design="4"] .bottom span{color:#c81e1e;font-weight:700}
+  .poster[data-design="4"] .credit{color:#0b6b34}
   .credit{position:absolute;right:-40px;bottom:134px;font-family:'Great Vibes',cursive;font-size:17px;color:var(--accent);z-index:5;transform:rotate(-90deg);white-space:nowrap}
   .bottom span{display:block;font-size:24px;font-weight:500;color:rgba(255,255,255,.9);margin-top:-4px;line-height:1.1}
   .p-dot{position:absolute;right:-30px;top:1114px;width:92px;height:92px;border-radius:50%;background:var(--g-light);z-index:5}
@@ -161,6 +196,7 @@
       <button type="button" class="seg-btn on" data-design="1">ফরমেট ১</button>
       <button type="button" class="seg-btn" data-design="2">ফরমেট ২</button>
       <button type="button" class="seg-btn" data-design="3">ফরমেট ৩</button>
+      <button type="button" class="seg-btn" data-design="4">ফরমেট ৪ (English)</button>
     </div>
 
     <label for="name">নাম</label>
@@ -183,6 +219,16 @@
         <div class="poster" id="poster" data-theme="green" data-design="1">
           <div class="p-head"><h2>খলীফায়ে মাদানী হযরত শায়খে গাজীনগরী রাহ.-এর স্মৃতি বিজড়িত ঐতিহ্যবাহী</h2></div>
           <div class="p-dash"></div>
+          <div class="alt">
+            <div class="alt-small">Jamea Islamia Arabia Husainia</div>
+            <div class="alt-title">69<sup>th</sup> Annual<br><span>Conference</span></div>
+            <div class="alt-sub">DARUL ULOOM DORGAHPUR &bull; 2026</div>
+            <div class="alt-meta">
+              <div>17 December 2026, Thursday<br>10:00 AM &ndash; 10:00 PM</div>
+              <div class="alt-ic">&#128197;</div><div class="alt-ic">&#128205;</div>
+              <div>Jamea Field, Dorgahpur<br>Patharia Bazar, Shantiganj, Sunamganj</div>
+            </div>
+          </div>
 
           <div class="p-hero">
             <div class="bg" id="heroBg"></div>
@@ -385,13 +431,29 @@ const q = new URLSearchParams(location.search);
 if (q.get("name")) nameIn.value = q.get("name");
 if (q.get("role")) roleIn.value = q.get("role");
 
+window.__type = "আয়োজক";
+function syncTypeText(){
+  const en = poster.dataset.design === "4";
+  const well = window.__type === "শুভাকাঙ্ক্ষী";
+  $("outType").textContent = en ? (well ? "Well-Wisher" : "Organiser") : window.__type;
+  $("outQuote").textContent = en
+    ? (well ? "\u201CI am coming, you come too\u201D" : "\u201CYour sympathy and presence are cordially requested\u201D")
+    : (well ? "“আমি আসছি, আপনিও আসুন”" : "“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”");
+  document.querySelector(".org .note").textContent = en
+    ? "Eminent Ulama and Mashayekh will deliver Naseehat at this great conference."
+    : "উক্ত মহতি সভায় বরেণ্য উলামা মাশায়েখগণ নসিহত পেশ করবেন।";
+  document.querySelector(".bottom b").innerHTML = en
+    ? 'Requested by: <span class="nm">Muhammad Nurul Islam Khan</span>, Muhtamim'
+    : 'আরজগোজার: <span class="nm">মুহাম্মদ নূরুল ইসলাম খান</span>, মুহতামিম';
+  document.querySelector(".bottom span").textContent = en
+    ? "Contact: 01715-525116, 01744-268946"
+    : "সার্বিক যোগাযোগ: ০১৭১৫-৫২৫১১৬, ০১৭৪৪-২৬৮৯৪৬";
+}
 document.querySelectorAll("[data-type]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("[data-type]").forEach(b => b.classList.toggle("on", b === btn));
     $("outType").textContent = btn.dataset.type;
-    $("outQuote").textContent = btn.dataset.type === "শুভাকাঙ্ক্ষী"
-      ? "“আমি আসছি, আপনিও আসুন”"
-      : "“আপনাদের সহানুভূতি ও শুভাগমন কামনা করি”";
+    window.__type = btn.dataset.type; syncTypeText();
   });
 });
 document.querySelectorAll("[data-theme]").forEach(btn => {
@@ -405,7 +467,7 @@ document.querySelectorAll("[data-theme]").forEach(btn => {
 document.querySelectorAll("button[data-design]").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("button[data-design]").forEach(b => b.classList.toggle("on", b === btn));
-    poster.dataset.design = btn.dataset.design;
+    poster.dataset.design = btn.dataset.design; syncTypeText();
   });
 });
 
